@@ -1,0 +1,78 @@
+﻿=== PROMETHEUS TARGETS ===
+
+job                  scrapeUrl                                                               health lastScrape         
+---                  ---------                                                               ------ ----------         
+food-ordering-spring http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus up     2026-12-18T08:59...
+kube-state-metrics   http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics     up     2026-12-18T08:59...
+
+
+=== QUERY 1: sum(rate(http_server_requests_seconds_count[5m])) ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+                                {
+                                    "metric":  {
+
+                                               },
+                                    "value":  [
+                                                  1797584371.802,
+                                                  "0.036778253719568436"
+                                              ]
+                                }
+                            ]
+             }
+}
+=== QUERY 2: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+                                {
+                                    "metric":  {
+
+                                               },
+                                    "value":  [
+                                                  1797584371.807,
+                                                  "0.26060608760000004"
+                                              ]
+                                }
+                            ]
+             }
+}
+=== QUERY 3: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+
+                            ]
+             }
+}
+=== QUERY 4 (KSM): kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"} ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+                                {
+                                    "metric":  {
+                                                   "__name__":  "kube_pod_status_ready",
+                                                   "condition":  "true",
+                                                   "instance":  "kube-state-metrics.monitoring.svc.cluster.local:8080",
+                                                   "job":  "kube-state-metrics",
+                                                   "namespace":  "food-ordering",
+                                                   "pod":  "backend-6cc48d6694-5h88j",
+                                                   "uid":  "5986ce49-dabe-43ef-98d0-484f9e556419"
+                                               },
+                                    "value":  [
+                                                  1797584371.812,
+                                                  "1"
+                                              ]
+                                }
+                            ]
+             }
+}

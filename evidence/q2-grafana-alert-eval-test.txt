@@ -1,0 +1,239 @@
+﻿=== LIVE ALERT RULE EVALUATION ( > 1 &&  > 0.01) ===
+{
+    "results":  {
+                    "A":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "A",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "Value",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                },
+                                                                                   "labels":  {
+
+                                                                                              },
+                                                                                   "config":  {
+                                                                                                  "displayNameFromDS":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))"
+                                                                                              }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 0.2561321628
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          },
+                    "B":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "B",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "Value",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                },
+                                                                                   "labels":  {
+
+                                                                                              },
+                                                                                   "config":  {
+                                                                                                  "displayNameFromDS":  "sum(rate(http_server_requests_seconds_count[5m]))"
+                                                                                              }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 0.049706610070300986
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          },
+                    "C":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "C",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "C",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 0
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          }
+                }
+}
+
+=== CONTROLLED THRESHOLD TEST ( > 0.001 &&  > 0.01) ===
+{
+    "results":  {
+                    "A":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "A",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "Value",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                },
+                                                                                   "labels":  {
+
+                                                                                              },
+                                                                                   "config":  {
+                                                                                                  "displayNameFromDS":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))"
+                                                                                              }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 0.2561321628
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          },
+                    "B":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "B",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "Value",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                },
+                                                                                   "labels":  {
+
+                                                                                              },
+                                                                                   "config":  {
+                                                                                                  "displayNameFromDS":  "sum(rate(http_server_requests_seconds_count[5m]))"
+                                                                                              }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 0.049824766095517475
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          },
+                    "C":  {
+                              "status":  200,
+                              "frames":  [
+                                             {
+                                                 "schema":  {
+                                                                "refId":  "C",
+                                                                "meta":  {
+                                                                             "type":  "numeric-multi",
+                                                                             "typeVersion":  [
+                                                                                                 0,
+                                                                                                 1
+                                                                                             ]
+                                                                         },
+                                                                "fields":  [
+                                                                               {
+                                                                                   "name":  "C",
+                                                                                   "type":  "number",
+                                                                                   "typeInfo":  {
+                                                                                                    "frame":  "float64",
+                                                                                                    "nullable":  true
+                                                                                                }
+                                                                               }
+                                                                           ]
+                                                            },
+                                                 "data":  {
+                                                              "values":  [
+                                                                             [
+                                                                                 1
+                                                                             ]
+                                                                         ]
+                                                          }
+                                             }
+                                         ]
+                          }
+                }
+}

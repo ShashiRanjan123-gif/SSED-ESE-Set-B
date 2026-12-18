@@ -1,0 +1,215 @@
+﻿=== kubectl get pods -n food-ordering ===
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-6cc48d6694-5h88j    1/1     Running   0          106s
+frontend-5f8ff8689d-zd86p   1/1     Running   0          61s
+mysql-75f76bfc87-qc7ms      1/1     Running   0          35m
+
+=== kubectl get deployments -n food-ordering ===
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+backend    1/1     1            1           106s
+frontend   1/1     1            1           20m
+mysql      1/1     1            1           35m
+
+=== kubectl get svc -n food-ordering ===
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend    ClusterIP   10.96.232.134   <none>        8080/TCP       106s
+frontend   NodePort    10.96.96.225    <none>        80:30080/TCP   20m
+mysql      ClusterIP   10.96.177.200   <none>        3306/TCP       35m
+
+=== kubectl get pvc -n food-ordering ===
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-e6d5083d-15a2-44a6-bb0e-44489727493e   1Gi        RWO            standard       <unset>                 35m
+
+=== kubectl get configmap -n food-ordering ===
+NAME                   DATA   AGE
+food-ordering-config   6      35m
+kube-root-ca.crt       1      35m
+
+=== kubectl get secret -n food-ordering ===
+NAME                   TYPE     DATA   AGE
+food-ordering-secret   Opaque   2      35m
+
+=== kubectl get ingress -n food-ordering ===
+NAME                    CLASS   HOSTS   ADDRESS   PORTS   AGE
+food-ordering-ingress   nginx   *                 80      20m
+
+=== kubectl describe pods -n food-ordering ===
+Name:             backend-6cc48d6694-5h88j
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             food-ordering-control-plane/172.20.0.2
+Start Time:       Fri, 18 Dec 2026 14:21:23 +0530
+Labels:           app=backend
+                  pod-template-hash=6cc48d6694
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.12
+IPs:
+  IP:           10.244.0.12
+Controlled By:  ReplicaSet/backend-6cc48d6694
+Containers:
+  backend:
+    Container ID:   containerd://877a70846f7bd3c09accbd751586ef055a0ca0ad16df366879e5c538da779ede
+    Image:          shashi3669/food-ordering-backend:latest
+    Image ID:       docker.io/library/import-2026-12-18@sha256:a54ebbb97674784578418b062bb56d108c290bfcbb2f14532d61a0ae8ee5a711
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:21:24 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      150m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=30s timeout=3s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:8080/health delay=15s timeout=3s period=10s #success=1 #failure=3
+    Environment:
+      SERVER_PORT:                 <set to the key 'SERVER_PORT' of config map 'food-ordering-config'>            Optional: false
+      SPRING_DATASOURCE_URL:       <set to the key 'SPRING_DATASOURCE_URL' of config map 'food-ordering-config'>  Optional: false
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' of config map 'food-ordering-config'>             Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'food-ordering-secret'>             Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-jrg77 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-jrg77:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             frontend-5f8ff8689d-zd86p
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             food-ordering-control-plane/172.20.0.2
+Start Time:       Fri, 18 Dec 2026 14:22:08 +0530
+Labels:           app=frontend
+                  pod-template-hash=5f8ff8689d
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-12-18T14:22:08+05:30
+Status:           Running
+IP:               10.244.0.13
+IPs:
+  IP:           10.244.0.13
+Controlled By:  ReplicaSet/frontend-5f8ff8689d
+Containers:
+  frontend:
+    Container ID:   containerd://09a3209cd4a0ac46cae180ee8203ac340ad15f814e0fbe1ba74f87cc504c8b01
+    Image:          shashi3669/food-ordering-frontend:latest
+    Image ID:       docker.io/library/import-2026-12-18@sha256:e70f199b953c8011867e22ec1778b31dac1e5dade3763fa54f985723b6476512
+    Port:           80/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:22:10 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        50m
+      memory:     64Mi
+    Liveness:     http-get http://:80/ delay=15s timeout=1s period=15s #success=1 #failure=3
+    Readiness:    http-get http://:80/ delay=5s timeout=1s period=10s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-v5rt9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-v5rt9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+
+
+Name:             mysql-75f76bfc87-qc7ms
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             food-ordering-control-plane/172.20.0.2
+Start Time:       Fri, 18 Dec 2026 13:48:03 +0530
+Labels:           app=mysql
+                  pod-template-hash=75f76bfc87
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.6
+IPs:
+  IP:           10.244.0.6
+Controlled By:  ReplicaSet/mysql-75f76bfc87
+Containers:
+  mysql:
+    Container ID:   containerd://32125047b398bd48d71529ed951f6821d29fc3d36c90cdc210e4e06abd820049
+    Image:          mysql:8.0
+    Image ID:       docker.io/library/mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    Port:           3306/TCP (mysql)
+    Host Port:      0/TCP (mysql)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:09:15 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   exec [sh -c mysqladmin ping -h localhost -u root -p$MYSQL_ROOT_PASSWORD] delay=30s timeout=5s period=15s #success=1 #failure=3
+    Readiness:  exec [sh -c mysqladmin ping -h localhost -u root -p$MYSQL_ROOT_PASSWORD] delay=15s timeout=5s period=10s #success=1 #failure=3
+    Environment:
+      MYSQL_DATABASE:       <set to the key 'MYSQL_DATABASE' of config map 'food-ordering-config'>   Optional: false
+      MYSQL_USER:           <set to the key 'MYSQL_USER' of config map 'food-ordering-config'>       Optional: false
+      MYSQL_PASSWORD:       <set to the key 'MYSQL_PASSWORD' in secret 'food-ordering-secret'>       Optional: false
+      MYSQL_ROOT_PASSWORD:  <set to the key 'MYSQL_ROOT_PASSWORD' in secret 'food-ordering-secret'>  Optional: false
+    Mounts:
+      /var/lib/mysql from mysql-data (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-f2ng5 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  mysql-data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  mysql-pvc
+    ReadOnly:   false
+  kube-api-access-f2ng5:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s

@@ -1,0 +1,145 @@
+﻿=== GRAFANA ALERT RULES ===
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "uid":  "food-ordering-high-p95-latency",
+                      "orgID":  1,
+                      "folderUID":  "eg7mqbog05pfkf",
+                      "ruleGroup":  "food-ordering-latency-alerts",
+                      "title":  "Food Ordering High P95 Latency",
+                      "condition":  "C",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "prometheus-ds",
+                                       "model":  {
+                                                     "expr":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "prometheus-ds",
+                                       "model":  {
+                                                     "expr":  "sum(rate(http_server_requests_seconds_count[5m]))",
+                                                     "instant":  true,
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "B"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "C",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "expression":  "$A \u003e 1 \u0026\u0026 $B \u003e 0.01",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "C",
+                                                     "type":  "math"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-18T08:56:50Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "for":  "2m",
+                      "annotations":  {
+                                          "description":  "The 95th percentile HTTP response latency for the Online Food Ordering backend is above 1.0s with active traffic (\u003e0.01 req/s).",
+                                          "summary":  "P95 HTTP response latency exceeded 1 second for 2 consecutive minutes"
+                                      },
+                      "labels":  {
+                                     "application":  "food-ordering-backend",
+                                     "severity":  "warning"
+                                 },
+                      "provenance":  "file",
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null
+                  }
+              ],
+    "Count":  1
+}
+=== GRAFANA ALERT EVALUATION STATE ===
+{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "food-ordering-latency-alerts",
+                                    "file":  "Food Ordering Alerts",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "Food Ordering High P95 Latency",
+                                                      "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "The 95th percentile HTTP response latency for the Online Food Ordering backend is above 1.0s with active traffic (\u003e0.01 req/s).",
+                                                                          "summary":  "P95 HTTP response latency exceeded 1 second for 2 consecutive minutes"
+                                                                      },
+                                                      "alerts":  [
+                                                                     {
+                                                                         "labels":  {
+                                                                                        "alertname":  "Food Ordering High P95 Latency",
+                                                                                        "application":  "food-ordering-backend",
+                                                                                        "grafana_folder":  "Food Ordering Alerts",
+                                                                                        "severity":  "warning"
+                                                                                    },
+                                                                         "annotations":  {
+                                                                                             "description":  "The 95th percentile HTTP response latency for the Online Food Ordering backend is above 1.0s with active traffic (\u003e0.01 req/s).",
+                                                                                             "summary":  "P95 HTTP response latency exceeded 1 second for 2 consecutive minutes"
+                                                                                         },
+                                                                         "state":  "Normal",
+                                                                         "activeAt":  "2026-12-18T08:57:20Z",
+                                                                         "value":  ""
+                                                                     }
+                                                                 ],
+                                                      "totals":  {
+                                                                     "normal":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "normal":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "application":  "food-ordering-backend",
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T08:59:20Z",
+                                                      "evaluationTime":  0.016589288
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "inactive":  1
+                                               },
+                                    "interval":  30,
+                                    "lastEvaluation":  "2026-12-18T08:59:20Z",
+                                    "evaluationTime":  0.016589288
+                                }
+                            ],
+                 "totals":  {
+                                "inactive":  1
+                            }
+             }
+}

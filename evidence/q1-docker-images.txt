@@ -1,0 +1,58 @@
+﻿=== Local Docker Images ===
+
+shashi3669/food-ordering-backend    latest      a54ebbb97674   373MB
+shashi3669/food-ordering-frontend   latest      e70f199b953c   93.9MB
+
+=== Docker Hub Manifest: shashi3669/food-ordering-frontend:latest ===
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 2187,
+         "digest": "sha256:441302db18382fb5dcac34e0de531cde59ba82e2d50418d0cdb5055c2a31c0c3",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 837,
+         "digest": "sha256:ecc451367e97b5dbd98a1aca629b6000ea7bdfd0cd122241988e0ef8f4e2a160",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}
+
+=== Docker Hub Manifest: shashi3669/food-ordering-backend:latest ===
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 2005,
+         "digest": "sha256:b8d24aa5d08e0d736e1f7bc4b1e33bfa9be4756ce19e5ed33e788dea29d510a2",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 837,
+         "digest": "sha256:e3726f19f7eda706c52c59b58d69bdbf262706bbb56365600287b7f38765bcf1",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}
+
+
